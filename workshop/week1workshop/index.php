@@ -1,3 +1,58 @@
+<?php
+
+require_once 'functions.php';
+
+
+$resources = [
+
+    [
+        "title" => "C++ Programming",
+        "description" => "Learn variables, loops, functions and object-oriented programming.",
+        "image" => "1.png",
+        "alt" => "C++ programming language logo",
+
+        "category" => [
+            "Type" => "Programming",
+            "Level" => "Beginner",
+            "Length" => "6 weeks"
+        ]
+    ],
+
+    [
+        "title" => "Computer Networking",
+        "description" => "Understand IP addresses, routers, switches and the OSI model.",
+        "image" => "2.png",
+        "alt" => "Computer Networking full course cover",
+
+        "category" => [
+            "Type" => "Networking",
+            "Level" => "Intermediate",
+            "Length" => "8 weeks"
+        ]
+    ],
+
+    [
+        "title" => "Python Programming",
+        "description" => "Learn Python data types, conditions, loops and practice projects.",
+        "image" => "3.png",
+        "alt" => "Python training logo",
+
+        "category" => [
+            "Type" => "Programming",
+            "Level" => "Beginner",
+            "Length" => "5 weeks"
+        ]
+    ]
+
+];
+
+$beginnerCourses = getCoursesByLevel($resources, "Beginner");
+
+$courseSummaries = getCourseSummaries($resources);
+
+$totalWeeks = getTotalWeeks($resources);
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,9 +72,9 @@
   <!-- NAVIGATION -->
   <nav class="site-nav">
     <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#resources">Resources</a></li>
-      <li><a href="#courses">Courses</a></li>
+     <li><a href="#home">Home</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#courses">Courses</a></li>
       <li><a href="#about">About</a></li>
     </ul>
   </nav>
@@ -37,79 +92,79 @@
           notes, video courses, and helpful academic resources all in one place.
         </p>
       </section>
+      <section id="beginner-courses">
+
+    <h2>Beginner Courses</h2>
+
+    <?php foreach ($beginnerCourses as $course): ?>
+
+        <article class="card">
+
+            <img src="<?= $course["image"] ?>"
+                 alt="<?= $course["alt"] ?>">
+
+            <h3><?= $course["title"] ?></h3>
+
+            <p><?= $course["description"] ?></p>
+
+            <p>Level: <?= $course["category"]["Level"] ?></p>
+
+        </article>
+
+    <?php endforeach; ?>
+
+</section>
+<section id="course-glance">
+
+    <h2>Course at a Glance</h2>
+
+    <ul>
+        <?php foreach ($courseSummaries as $summary): ?>
+
+            <li><?= $summary ?></li>
+
+        <?php endforeach; ?>
+    </ul>
+    <p>Total study time: <?= formatDuration($totalWeeks) ?></p>
+
+</section>
 
       <!-- RESOURCES SECTION -->
       <section id="resources">
         <h2>Learning Resources</h2>
 
-        <article class="card">
-          <figure>
-            <img src="1.png" alt="C++ programming language logo" />
-            <figcaption>C++ Programming Basics</figcaption>
-          </figure>
-          <h3>C++ Programming</h3>
-          <p>
-            Learn variables, loops, functions and object-oriented programming
-            with beginner-friendly notes and practice questions.
-          </p>
-          <!-- ul = bullet list. It groups the topics of this resource inside <main> -->
-          <p class="list-title">Topics covered:</p>
-          <ul>
-            <li>Variables and data types</li>
-            <li>Loops and conditions</li>
-            <li>Functions</li>
-          </ul>
-          <!-- a = link. href is the outside website; target="_blank" opens it in a new tab -->
-          <a class="more-link" href="https://www.w3schools.com/cpp/" target="_blank" rel="noopener">
-            Read the C++ tutorial on W3Schools &rarr;
-          </a>
-        </article>
+<?php foreach ($resources as $resource): ?>
 
-        <article class="card">
-          <figure>
-            <img src="2.png" alt="Computer Networking full course cover" />
-            <figcaption>Computer Networking Full Course</figcaption>
-          </figure>
-          <h3>Computer Networking</h3>
-          <p>
-            Understand how computers communicate, from IP addresses and routers
-            to the OSI model and network security.
-          </p>
-          <!-- ul = bullet list. It groups the topics of this resource inside <main> -->
-          <p class="list-title">Topics covered:</p>
-          <ul>
-            <li>IP addresses and subnetting</li>
-            <li>Routers and switches</li>
-            <li>The OSI model</li>
-          </ul>
-          <!-- a = link to an outside networking course website (opens in a new tab) -->
-          <a class="more-link" href="https://www.netacad.com/" target="_blank" rel="noopener">
-            Visit the Cisco Networking Academy &rarr;
-          </a>
-        </article>
 
-        <article class="card">
-          <figure>
-            <img src="3.png" alt="Python training logo" />
-            <figcaption>Python Training Program</figcaption>
-          </figure>
-          <h3>Python Programming</h3>
-          <p>
-            A simple introduction to Python for beginners, covering data types,
-            conditions, loops and small practice projects.
-          </p>
-          <!-- ul = bullet list. It groups the topics of this resource inside <main> -->
-          <p class="list-title">Topics covered:</p>
-          <ul>
-            <li>Printing and input</li>
-            <li>Conditions and loops</li>
-            <li>Small practice projects</li>
-          </ul>
-          <!-- a = link to the official Python beginner guide (opens in a new tab) -->
-          <a class="more-link" href="https://www.python.org/about/gettingstarted/" target="_blank" rel="noopener">
-            Start Python on python.org &rarr;
-          </a>
-        </article>
+    <article class="card">
+
+        <figure>
+            <img src="<?= $resource["image"] ?>"
+                 alt="<?= $resource["alt"] ?>" />
+
+            <figcaption><?= $resource["title"] ?></figcaption>
+        </figure>
+
+        <h3><?= $resource["title"] ?></h3>
+
+        <p>
+            <?= $resource["description"] ?>
+        </p>
+
+        <p class="list-title">
+            Category: <?= $resource["category"]["Type"] ?>
+        </p>
+              
+    </article>
+
+<?php endforeach; ?>
+
+        
+           
+
+         
+
+        
       </section>
 
       <!-- COURSES SECTION -->

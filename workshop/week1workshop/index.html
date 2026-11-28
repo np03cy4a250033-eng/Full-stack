@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Learning Resource Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <h1 class="logo">Student Learning Resource Platform</h1>
+    <p class="tagline">Learn. Practice. Grow.</p>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="site-nav">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="layout">
+
+    <div class="main-content">
+
+      <!-- WELCOME SECTION -->
+      <section id="home" class="welcome">
+        <h2>Welcome to Student Learning Resource Platform</h2>
+        <p>
+          Student Learning Resource Platform is a free learning platform where students can find study
+          notes, video courses, and helpful academic resources all in one place.
+        </p>
+      </section>
+
+      <!-- RESOURCES SECTION -->
+      <section id="resources">
+        <h2>Learning Resources</h2>
+
+        <article class="card">
+          <figure>
+            <img src="1.png" alt="C++ programming language logo" />
+            <figcaption>C++ Programming Basics</figcaption>
+          </figure>
+          <h3>C++ Programming</h3>
+          <p>
+            Learn variables, loops, functions and object-oriented programming
+            with beginner-friendly notes and practice questions.
+          </p>
+          <!-- ul = bullet list. It groups the topics of this resource inside <main> -->
+          <p class="list-title">Topics covered:</p>
+          <ul>
+            <li>Variables and data types</li>
+            <li>Loops and conditions</li>
+            <li>Functions</li>
+          </ul>
+          <!-- a = link. href is the outside website; target="_blank" opens it in a new tab -->
+          <a class="more-link" href="https://www.w3schools.com/cpp/" target="_blank" rel="noopener">
+            Read the C++ tutorial on W3Schools &rarr;
+          </a>
+        </article>
+
+        <article class="card">
+          <figure>
+            <img src="2.png" alt="Computer Networking full course cover" />
+            <figcaption>Computer Networking Full Course</figcaption>
+          </figure>
+          <h3>Computer Networking</h3>
+          <p>
+            Understand how computers communicate, from IP addresses and routers
+            to the OSI model and network security.
+          </p>
+          <!-- ul = bullet list. It groups the topics of this resource inside <main> -->
+          <p class="list-title">Topics covered:</p>
+          <ul>
+            <li>IP addresses and subnetting</li>
+            <li>Routers and switches</li>
+            <li>The OSI model</li>
+          </ul>
+          <!-- a = link to an outside networking course website (opens in a new tab) -->
+          <a class="more-link" href="https://www.netacad.com/" target="_blank" rel="noopener">
+            Visit the Cisco Networking Academy &rarr;
+          </a>
+        </article>
+
+        <article class="card">
+          <figure>
+            <img src="3.png" alt="Python training logo" />
+            <figcaption>Python Training Program</figcaption>
+          </figure>
+          <h3>Python Programming</h3>
+          <p>
+            A simple introduction to Python for beginners, covering data types,
+            conditions, loops and small practice projects.
+          </p>
+          <!-- ul = bullet list. It groups the topics of this resource inside <main> -->
+          <p class="list-title">Topics covered:</p>
+          <ul>
+            <li>Printing and input</li>
+            <li>Conditions and loops</li>
+            <li>Small practice projects</li>
+          </ul>
+          <!-- a = link to the official Python beginner guide (opens in a new tab) -->
+          <a class="more-link" href="https://www.python.org/about/gettingstarted/" target="_blank" rel="noopener">
+            Start Python on python.org &rarr;
+          </a>
+        </article>
+      </section>
+
+      <!-- COURSES SECTION -->
+      <section id="courses">
+        <h2>Popular Courses</h2>
+        <article class="course">
+          <figure>
+            <img src="4.png" alt="Basics of Website Development banner with code brackets" />
+            <figcaption>Basics of Website Development</figcaption>
+          </figure>
+          <h3>Web Development</h3>
+          <p>Build web pages using HTML and CSS.</p>
+        </article>
+        <article class="course">
+          <figure>
+            <img src="5.png" alt="Blue database cylinder icon for the database basics course" />
+            <figcaption>Basics of Database</figcaption>
+          </figure>
+          <h3>Database Basics</h3>
+          <p>Learn tables, queries and the SQL language.</p>
+        </article>
+      </section>
+
+      <!-- MEDIA SECTION -->
+      <section id="media">
+        <h2>Watch &amp; Listen</h2>
+
+        <article class="card">
+          <!-- video = HTML5 video player. controls shows the play/pause buttons -->
+          <figure>
+            <video src="vedio.mp4" controls preload="metadata">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Video lesson preview</figcaption>
+          </figure>
+
+          <!-- audio = HTML5 audio player. controls shows the play/pause buttons -->
+          <figure>
+            <audio src="audio.mp3" controls preload="metadata">
+              Your browser does not support the audio tag.
+            </audio>
+            <figcaption>Study tip audio</figcaption>
+          </figure>
+
+          <!-- Small credit text shown under the audio player -->
+          <p class="list-title">Cisco</p>
+        </article>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about">
+        <h2>About Us</h2>
+        <p>
+          Student Learning Resource Platform was made to help students study in a simple and organized
+          way. All materials are free and easy to follow.
+        </p>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h2>Study Corner</h2>
+
+      <section>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#resources">Notes Library</a></li>
+          <li><a href="#courses">Course List</a></li>
+          <li><a href="#about">About Student Learning Resource Platform</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>This Week</h3>
+        <ul>
+          <li>Mon &mdash; C++ notes</li>
+          <li>Wed &mdash; Networking quiz</li>
+          <li>Fri &mdash; Python practice</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Study Tip</h3>
+        <p>Study for 25 minutes, then take a 5 minute break.</p>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>Made for learning purposes.</p>
+  </footer>
+
+</body>
+</html>

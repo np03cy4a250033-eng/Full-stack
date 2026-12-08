@@ -1,0 +1,3 @@
+{"name":"Aa","email":"np03cy4a240072@heraldcollege.edu.np","skills":["aa"]}
+{"name":"Aadarsha Kc","email":"aadarsh.kc@timesglobal.com.np","skills":["PHP","HTML","WEEK"]}
+{"name":"Aadarsha Kc","email":"aadarsh.kc@timesglobal.com.np","skills":["PHP","HTML","WEEK"]}

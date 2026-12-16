@@ -1,0 +1,12 @@
+# Local database credentials (never commit these)
+config.php
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,456 @@
+/* ==========================================================
+   Lost & Found Box - style.css
+   Static black & red theme. Plain CSS, no frameworks.
+
+   Palette and typography follow the same design language as
+   the earlier portfolio work: serif headings, mono labels,
+   flat borders and a single strong accent colour.
+   ========================================================== */
+
+/* ---------- Theme tokens ---------- */
+:root {
+  --black:        #070709;
+  --panel:        #0f0f13;
+  --panel-raised: #15151a;
+  --field:        #0b0b0e;
+  --line:         #26262d;
+  --line-strong:  #35353d;
+
+  --red:          #e01e30;
+  --red-bright:   #ff4255;
+  --red-soft:     #ff8a95;
+  --red-deep:     #8c0f1b;
+
+  --text:         #f5f3f0;
+  --muted:        #9c9ca6;
+  --muted-dim:    #6f6f79;
+
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans:  system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Basic reset / page defaults ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  background-color: var(--black);
+  background-image: radial-gradient(
+    1100px 480px at 50% -8%,
+    rgba(224, 30, 48, 0.16),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  color: var(--text);
+  line-height: 1.6;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+/* .container keeps content centred with some space on the sides */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background-color: rgba(7, 7, 9, 0.92);
+  border-bottom: 2px solid var(--red);
+  padding: 14px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 23px;
+  letter-spacing: -0.01em;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.nav a {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 20px;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--red-bright);
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  padding: 44px 0 10px;
+}
+
+.intro h2 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.intro p {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* ---------- Search + filter controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 24px 0 12px;
+}
+
+.search-input {
+  flex: 1 1 260px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.category-select {
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.search-input,
+.category-select {
+  background-color: var(--panel);
+  color: var(--text);
+}
+
+.search-input::placeholder {
+  color: var(--muted-dim);
+}
+
+.search-input:focus,
+.category-select:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(224, 30, 48, 0.18);
+}
+
+.status-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background-color: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--red);
+  color: var(--red-soft);
+}
+
+/* The selected filter button gets a red background */
+.filter-btn.active {
+  background-color: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 0 22px rgba(224, 30, 48, 0.35);
+}
+
+/* ---------- Item count ---------- */
+.item-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* ---------- Item cards grid ---------- */
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding-bottom: 10px;
+}
+
+.item-card {
+  background-image: linear-gradient(180deg, var(--panel-raised), var(--panel));
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red);
+  border-radius: 0;
+  padding: 18px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item-card:hover {
+  border-color: var(--line-strong);
+  border-top-color: var(--red-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* Top row of the card: type badge on the left, category on the right */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: 0;
+}
+
+/* Lost badge = solid red */
+.badge-lost {
+  background-color: var(--red);
+  color: #fff;
+}
+
+/* Found badge = outlined, keeps the palette black & red */
+.badge-found {
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+
+.card-category {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.item-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.card-description {
+  font-size: 14px;
+  color: #c7c7d0;
+  margin-bottom: 12px;
+}
+
+.card-info {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.card-info strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.no-results {
+  padding: 28px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Report form ---------- */
+.report-section {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 0;
+  padding: 26px;
+  margin: 36px 0;
+}
+
+.report-section h2 {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.section-note {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--field);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--muted-dim);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(224, 30, 48, 0.18);
+}
+
+.form-group select option {
+  background-color: var(--panel);
+  color: var(--text);
+}
+
+.submit-btn {
+  background-color: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 0;
+  padding: 12px 26px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: var(--red-bright);
+  box-shadow: 0 0 26px rgba(224, 30, 48, 0.45);
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+.form-message {
+  margin-top: 14px;
+  padding-left: 10px;
+  border-left: 2px solid var(--red);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red-soft);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: #050506;
+  border-top: 2px solid var(--red);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ---------- Accessibility helpers ---------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 2px;
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    padding-top: 32px;
+  }
+
+  .intro h2 {
+    font-size: 27px;
+  }
+
+  .report-section {
+    padding: 20px;
+  }
+
+  .nav a {
+    margin-left: 0;
+    margin-right: 16px;
+  }
+}

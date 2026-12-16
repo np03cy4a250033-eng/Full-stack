@@ -28,6 +28,7 @@ $products = $stmt->fetchAll();
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="style.css">
     <meta charset="utf-8">
     <title>Products</title>
 </head>

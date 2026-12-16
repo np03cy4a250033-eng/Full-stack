@@ -10,10 +10,25 @@ if ($id === false || $id < 1) {
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        $stmt = $pdo->prepare(
-            'DELETE FROM Products WHERE ProductID = ?'
+        // workshop 4 changes made  14-31
+     $stmt = $pdo->prepare(
+            'SELECT ProductImage FROM Products WHERE ProductID = ?'
         );
         $stmt->execute([$id]);
+        $product = $stmt->fetch();
+
+        $del = $pdo->prepare(
+            'DELETE FROM Products WHERE ProductID = ?'
+        );
+        $del->execute([$id]);
+
+        if (!empty($product['ProductImage'])) {
+            $path = __DIR__ . '/uploads/'
+                . basename($product['ProductImage']);
+            if (is_file($path)) {
+                unlink($path);
+            }
+        }
         header('Location: products.php');
         exit;
     } catch (PDOException $e) {
@@ -24,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="style.css">
     <meta charset="utf-8">
     <title>Delete product</title>
 </head>

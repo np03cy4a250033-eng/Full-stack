@@ -35,18 +35,17 @@
     <section id="course-glance">
       <h2>Course at a Glance</h2>
 
-      @forelse ($allCourses as $course)
-        @if ($loop->first)
-          <ul>
-        @endif
+      <ul>
+        @forelse ($allCourses as $course)
           <li>{{ $course['title'] . ' (' . formatDuration((int) $course['weeks']) . ')' }}</li>
-        @if ($loop->last)
-          </ul>
-          <p>Total study time: {{ formatDuration($totalWeeks) }}</p>
-        @endif
-      @empty
-        <p>No records found.</p>
-      @endforelse
+        @empty
+          <li>No records found.</li>
+        @endforelse
+      </ul>
+
+      @if ($allCourses)
+        <p>Total study time: {{ formatDuration($totalWeeks) }}</p>
+      @endif
     </section>
 
     <!-- RESOURCES SECTION -->
